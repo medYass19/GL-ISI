@@ -1,0 +1,58 @@
+
+{
+  "model": "SalesManagement",
+  "level": "PIM",
+
+  "classes": [
+    {
+      "name": "Customer",
+      "attributes": [
+        {"name": "id", "type": "Integer"},
+        {"name": "name", "type": "String"},
+        {"name": "email", "type": "String"}
+      ]
+    },
+    {
+      "name": "Product",
+      "attributes": [
+        {"name": "id", "type": "Integer"},
+        {"name": "name", "type": "String"},
+        {"name": "price", "type": "Double"}
+      ]
+    },
+    {
+      "name": "Order",
+      "attributes": [
+        {"name": "id", "type": "Integer"},
+        {"name": "date", "type": "Date"}
+      ]
+    },
+    {
+      "name": "OrderItem",
+      "attributes": [
+        {"name": "quantity", "type": "Integer"}
+      ]
+    }
+  ],
+
+  "associations": [
+    {
+      "name": "places",
+      "source": "Customer",
+      "target": "Order",
+      "multiplicity": "1..*"
+    },
+    {
+      "name": "contains",
+      "source": "Order",
+      "target": "OrderItem",
+      "multiplicity": "1..*"
+    },
+    {
+      "name": "references",
+      "source": "OrderItem",
+      "target": "Product",
+      "multiplicity": "1"
+    }
+  ]
+}

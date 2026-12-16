@@ -1,0 +1,99 @@
+{
+    "model": "SalesManagement",
+    "level": "PSM",
+    "platform": "Java",
+    "classes": [
+        {
+            "name": "Customer",
+            "stereotype": "JavaClass",
+            "attributes": [ 
+                {
+                    "name": "id",
+                    "type": "int",
+                    "visibility": "private"
+                },
+                {
+                    "name": "name",
+                    "type": "String",
+                    "visibility": "private"
+                },
+                {
+                    "name": "email",
+                    "type": "String",
+                    "visibility": "private"
+                }
+            ]
+        },
+        {
+            "name": "Product",
+            "stereotype": "JavaClass",
+            "attributes": [
+                {
+                    "name": "id",
+                    "type": "int",
+                    "visibility": "private"
+                },
+                {
+                    "name": "name",
+                    "type": "String",
+                    "visibility": "private"
+                },
+                {
+                    "name": "price",
+                    "type": "double",
+                    "visibility": "private"
+                }
+            ]
+        },
+        {
+            "name": "Order",
+            "stereotype": "JavaClass",
+            "attributes": [
+                {
+                    "name": "id",
+                    "type": "int",
+                    "visibility": "private"
+                },
+                {
+                    "name": "date",
+                    "type": "LocalDate",
+                    "visibility": "private"
+                }
+            ]
+        },
+        {
+            "name": "OrderItem",
+            "stereotype": "JavaClass",
+            "attributes": [
+                {
+                    "name": "quantity",
+                    "type": "int",
+                    "visibility": "private"
+                }
+            ]
+        }
+    ],
+    "associations": [
+        {
+            "name": "places",
+            "source": "Customer",
+            "target": "Order",
+            "javaType": "List<Order>",
+            "multiplicity": "1..*"
+        },
+        {
+            "name": "contains",
+            "source": "Order",
+            "target": "OrderItem",
+            "javaType": "List<OrderItem>",
+            "multiplicity": "1..*"
+        },
+        {
+            "name": "references",
+            "source": "OrderItem",
+            "target": "Product",
+            "javaType": "Product",
+            "multiplicity": "1"
+        }
+    ]
+}
